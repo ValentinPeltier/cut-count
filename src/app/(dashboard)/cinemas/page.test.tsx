@@ -3,7 +3,7 @@ import { Role } from '@/generated/prisma/enums'
 import { mockedOrganizationVersionId } from '@/tests/utils/models/organization'
 import { getMockedAuthUser } from '@/tests/utils/models/user'
 import { render, screen } from '@testing-library/react'
-import OrganizationModifierPage from './page'
+import CinemasPage from './page'
 
 jest.mock('@/components/hoc/withAuth', () => ({
   __esModule: true,
@@ -34,41 +34,41 @@ const organizationVersion = {
   organization: { name: 'Cinema', sites: [] },
 }
 
-describe('organization modifier page', () => {
+describe('cinemas page', () => {
   beforeEach(() => {
     mockGetOrganizationVersionWithSitesById.mockResolvedValue(organizationVersion as never)
   })
 
-  it('opens Mes Cinémas in read-only mode for a collaborator of the organization', async () => {
+  it('opens Mes cinémas in read-only mode for a collaborator of the organization', async () => {
     const user = getMockedAuthUser({
       role: Role.DEFAULT,
       organizationVersionId: mockedOrganizationVersionId,
     })
 
-    render(await OrganizationModifierPage({ params: Promise.resolve({ id: mockedOrganizationVersionId }), user }))
+    render(await CinemasPage({ user }))
 
     expect(screen.getByTestId('edit-organization-page')).toHaveTextContent('read-only')
     expect(screen.queryByTestId('not-found-page')).not.toBeInTheDocument()
   })
 
-  it('opens Mes Cinémas as editable for an organization admin', async () => {
+  it('opens Mes cinémas as editable for an organization admin', async () => {
     const user = getMockedAuthUser({
       role: Role.ADMIN,
       organizationVersionId: mockedOrganizationVersionId,
     })
 
-    render(await OrganizationModifierPage({ params: Promise.resolve({ id: mockedOrganizationVersionId }), user }))
+    render(await CinemasPage({ user }))
 
     expect(screen.getByTestId('edit-organization-page')).toHaveTextContent('editable')
   })
 
-  it('hides Mes Cinémas from a user outside the organization', async () => {
+  it('shows not found when the user has no organization', async () => {
     const user = getMockedAuthUser({
       role: Role.DEFAULT,
-      organizationVersionId: 'other-organization-version-id',
+      organizationVersionId: null,
     })
 
-    render(await OrganizationModifierPage({ params: Promise.resolve({ id: mockedOrganizationVersionId }), user }))
+    render(await CinemasPage({ user }))
 
     expect(screen.getByTestId('not-found-page')).toBeInTheDocument()
     expect(screen.queryByTestId('edit-organization-page')).not.toBeInTheDocument()

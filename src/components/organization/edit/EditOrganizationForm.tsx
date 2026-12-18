@@ -77,7 +77,7 @@ const EditOrganizationForm = ({ organizationVersion, caUnit, disabled = false }:
     } else {
       await callServerFunction(() => updateOrganizationCommand(command), {
         onSuccess: () => {
-          router.push(`/organisations/${organizationVersion.id}`)
+          router.push('/etudes')
         },
       })
     }

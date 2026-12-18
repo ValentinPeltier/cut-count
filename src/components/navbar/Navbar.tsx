@@ -43,7 +43,7 @@ const Navbar = ({ user }: Props) => {
                     <AdminPanelSettingsIcon />
                   </NavbarButton>
                 )}
-                <NavbarButton rel="noreferrer noopener" href="/ressources" aria-label={t('help')}>
+                <NavbarButton rel="noreferrer noopener" href="/aide" aria-label={t('help')}>
                   <HelpOutlinedIcon />
                 </NavbarButton>
                 <NavbarButton aria-label={t('profile')} href="/profil">

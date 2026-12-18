@@ -30,10 +30,10 @@ describe('Count! pages', () => {
     })
 
     it('loads organization edit page for CUT admin', () => {
-      cy.visit('/organisations')
+      cy.visit('/etudes')
       cy.getByTestId('organization-page').should('exist')
-      cy.get('header').contains('a', 'Mes Cinémas', { timeout: 15000 }).should('be.visible').click()
-      cy.url().should('include', '/modifier')
+      cy.get('header').contains('a', 'Mes cinémas', { timeout: 15000 }).should('be.visible').click()
+      cy.url().should('include', '/cinemas')
     })
 
     it('loads team invite page', () => {
@@ -43,7 +43,7 @@ describe('Count! pages', () => {
     })
 
     it('shows golden study on organizations page', () => {
-      cy.visit('/organisations')
+      cy.visit('/etudes')
       cy.getByTestId('study-name-chip', { timeout: 20000 }).contains(COUNT_GOLDEN_STUDY_NAME).should('exist')
     })
   })
@@ -53,12 +53,12 @@ describe('Count! pages', () => {
       cy.login('default-0@yopmail.com', 'default-0')
     })
 
-    it('shows Mes Cinémas and opens the page in read-only mode', () => {
+    it('shows Mes cinémas and opens the page in read-only mode', () => {
       cy.visit('/')
-      cy.get('header').contains('a', 'Mes Cinémas', { timeout: 15000 }).should('be.visible').click()
-      cy.url().should('include', '/modifier')
+      cy.get('header').contains('a', 'Mes cinémas', { timeout: 15000 }).should('be.visible').click()
+      cy.url().should('include', '/cinemas')
       cy.getByTestId('not-found-page').should('not.exist')
-      cy.contains('h1', 'Modifier mes cinémas').should('exist')
+      cy.contains('h1', 'Mes cinémas').should('exist')
       cy.getByTestId('edit-organization-button').should('not.exist')
       cy.getByTestId('add-site-button').should('not.exist')
     })
@@ -69,10 +69,10 @@ describe('Count! pages', () => {
       cy.login('no-organization@yopmail.com', 'no-organization')
     })
 
-    it('does not show Mes Cinémas', () => {
+    it('does not show Mes cinémas', () => {
       cy.visit('/')
-      cy.get('header').contains('a', 'Mes Empreintes', { timeout: 15000 }).should('be.visible')
-      cy.get('header').contains('a', 'Mes Cinémas').should('not.exist')
+      cy.get('header').contains('a', 'Mes empreintes', { timeout: 15000 }).should('be.visible')
+      cy.get('header').contains('a', 'Mes cinémas').should('not.exist')
     })
   })
 })

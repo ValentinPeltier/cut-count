@@ -44,7 +44,7 @@ const UserView = async ({ account }: Props) => {
             )}
           </Box>
           <Box className="flex align-center">
-            <Link href={hasOrganization ? '/organisations' : '/register'} className={styles.startButtonLink}>
+            <Link href={hasOrganization ? '/etudes' : '/register'} className={styles.startButtonLink}>
               <Box className={classNames('flex-cc px2 py1', styles.startButton)} component="button">
                 <Typography variant="h6" className={styles.startButtonText}>
                   {hasOrganization ? tAction('start') : t('noOrganization.cta')}
@@ -56,7 +56,7 @@ const UserView = async ({ account }: Props) => {
         {hasOrganization && (
           <Box className="flex gapped1 mt1">
             <LinkCard
-              href={`/organisations/${account.organizationVersionId}/modifier`}
+              href="/cinemas"
               icon={<CinemaOutlinedIcon className={styles.icon} />}
               title={customRich(navigation, 'sites.title')}
               message={customRich(navigation, 'sites.message')}
@@ -68,7 +68,7 @@ const UserView = async ({ account }: Props) => {
               message={customRich(navigation, 'collaborators.message')}
             />
             <LinkCard
-              href="/organisations"
+              href="/etudes"
               icon={<DiagramOutlinedIcon className={styles.icon} />}
               title={customRich(navigation, 'footprints.title')}
               message={customRich(navigation, 'footprints.message')}

@@ -10,13 +10,13 @@ describe('Count! resources page', () => {
   it('opens resources from dashboard navigation', () => {
     cy.visit('/')
 
-    cy.get('a[href="/ressources"]', { timeout: 15000 }).should('exist').click()
-    cy.url().should('include', '/ressources')
+    cy.get('a[href="/aide"]', { timeout: 15000 }).should('exist').click()
+    cy.url().should('include', '/aide')
     cy.getByTestId('ressources-sections').should('exist')
   })
 
-  it('displays CUT method downloads and external links on /ressources', () => {
-    cy.visit('/ressources')
+  it('displays CUT method downloads and external links on /aide', () => {
+    cy.visit('/aide')
 
     cy.getByTestId('ressources-sections', { timeout: 20000 }).should('exist')
     cy.getByTestId('ressources-cut-description').should('exist')

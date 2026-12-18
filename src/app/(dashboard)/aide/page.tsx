@@ -5,7 +5,7 @@ import RessourcesPage from '@/components/pages/Ressources'
 import NotFound from '@/lib/components/pages/NotFound'
 import { auth } from '@/services/auth'
 
-const Ressources = async () => {
+const Aide = async () => {
   const session = await auth()
   if (!session) {
     return <NotFound />
@@ -13,4 +13,4 @@ const Ressources = async () => {
   return <RessourcesPage />
 }
 
-export default withAuth(Ressources)
+export default withAuth(Aide)

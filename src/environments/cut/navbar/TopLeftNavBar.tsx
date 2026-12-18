@@ -10,14 +10,14 @@ const TopLeftNavBar = ({ user }: Props) => {
   const t = useTranslations('navigation')
 
   if (!user.organizationVersionId) {
-    return <NavbarLink href="/organisations">{t('organizations')}</NavbarLink>
+    return <NavbarLink href="/etudes">{t('organizations')}</NavbarLink>
   }
 
   return (
     <>
-      <NavbarLink href={`/organisations/${user.organizationVersionId}/modifier`}>{t('information')}</NavbarLink>
+      <NavbarLink href="/cinemas">{t('information')}</NavbarLink>
       <NavbarLink href="/equipe">{t('team')}</NavbarLink>
-      <NavbarLink href="/organisations">{t('organizations')}</NavbarLink>
+      <NavbarLink href="/etudes">{t('organizations')}</NavbarLink>
     </>
   )
 }

@@ -1,8 +1,8 @@
 // The organization edit page is reached from the navbar "information" link.
 const openOrganizationEdit = () => {
-  cy.visit('/organisations')
-  cy.get('a[href*="/modifier"]', { timeout: 15000 }).first().click()
-  cy.url().should('include', '/modifier')
+  cy.visit('/etudes')
+  cy.get('a[href="/cinemas"]', { timeout: 15000 }).first().click()
+  cy.url().should('include', '/cinemas')
 }
 
 describe('Edit organization', () => {
@@ -11,7 +11,7 @@ describe('Edit organization', () => {
   })
 
   beforeEach(() => {
-    cy.intercept('POST', '/organisations/*/modifier').as('update')
+    cy.intercept('POST', '/cinemas').as('update')
   })
 
   it('should edit an organization', () => {

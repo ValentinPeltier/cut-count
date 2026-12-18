@@ -6,10 +6,10 @@ export const CUT_STUDY_POST_SLUGS = Object.values(CutPost)
 /** Dashboard and account pages reachable by a typical CUT admin (seed user). */
 export const CUT_DASHBOARD_PAGES: { path: string; testId: string }[] = [
   { path: '/', testId: 'title' },
-  { path: '/ressources', testId: 'ressources-sections' },
+  { path: '/aide', testId: 'ressources-sections' },
   { path: '/profil', testId: 'profile-page' },
   { path: '/mentions-legales', testId: 'legal-notices' },
-  { path: '/organisations', testId: 'organization-page' },
+  { path: '/etudes', testId: 'organization-page' },
   { path: '/equipe', testId: 'team-page' },
   { path: '/etudes/creer', testId: 'new-study-organization-title' },
 ]

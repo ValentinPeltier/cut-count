@@ -63,7 +63,7 @@ const OrganizationInfo = ({ organizationVersion, canDelete, canUpdate }: Props) 
     ? [
         {
           actionType: 'link',
-          href: `/organisations/${organizationVersion.id}/modifier`,
+          href: '/cinemas',
           'data-testid': 'edit-organization-button',
           children: t('modify'),
         },

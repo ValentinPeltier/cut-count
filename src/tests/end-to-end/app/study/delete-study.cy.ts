@@ -8,7 +8,7 @@ describe('Delete study', () => {
   it('should be able to delete a study', () => {
     cy.login()
 
-    cy.visit('/organisations')
+    cy.visit('/etudes')
     cy.getByTestId('organization-page', { timeout: 15000 }).should('exist')
     cy.contains('Study to delete', { timeout: 15000 }).should('exist')
 

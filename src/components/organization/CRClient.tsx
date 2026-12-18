@@ -13,7 +13,7 @@ const CRClient = ({ organizationVersion }: Props) => (
   <li data-testid="organization" className="flex">
     <Box className={classNames(styles.card, 'flex grow')}>
       <Link
-        href={`/organisations/${organizationVersion.id}`}
+        href={`/etudes/organisations/${organizationVersion.id}`}
         className={classNames(styles.link, 'flex-col align-center grow')}
       >
         <CorporateFareIcon />

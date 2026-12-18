@@ -129,7 +129,7 @@ describe('Register', () => {
     cy.visit('/')
     cy.getByTestId('home-no-organization-message').should('exist')
 
-    cy.visit('/organisations')
+    cy.visit('/etudes')
     cy.getByTestId('organization-onboarding').should('exist')
     cy.getByTestId('organization-page').should('not.exist')
     cy.contains(colleagueStudyName).should('not.exist')
@@ -191,7 +191,7 @@ describe('Register', () => {
     cy.contains('[data-testid="team-table-row"]', 'admin-0@yopmail.com').should('exist')
     cy.contains('[data-testid="team-table-row"]', 'default-0@yopmail.com').should('exist')
 
-    cy.visit('/organisations')
+    cy.visit('/etudes')
     cy.getByTestId('organization-page', { timeout: 15000 }).should('exist')
     cy.getByTestId('organization-onboarding').should('not.exist')
     cy.contains(colleagueStudyName, { timeout: 15000 }).should('exist')

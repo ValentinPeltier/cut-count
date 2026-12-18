@@ -13,10 +13,7 @@ describe('TopLeftNavBar', () => {
 
     render(<TopLeftNavBar user={user} />)
 
-    expect(screen.getByRole('link', { name: 'information' })).toHaveAttribute(
-      'href',
-      `/organisations/${user.organizationVersionId}/modifier`,
-    )
+    expect(screen.getByRole('link', { name: 'information' })).toHaveAttribute('href', '/cinemas')
   })
 
   it('shows the Mes Cinémas link for an organization admin', () => {
@@ -24,10 +21,7 @@ describe('TopLeftNavBar', () => {
 
     render(<TopLeftNavBar user={user} />)
 
-    expect(screen.getByRole('link', { name: 'information' })).toHaveAttribute(
-      'href',
-      `/organisations/${user.organizationVersionId}/modifier`,
-    )
+    expect(screen.getByRole('link', { name: 'information' })).toHaveAttribute('href', '/cinemas')
   })
 
   it('hides the Mes Cinémas link when the user has no organization', () => {

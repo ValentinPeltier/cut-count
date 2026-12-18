@@ -30,7 +30,7 @@ const assertStudyCreated = (studyName: string) => {
 }
 
 const newCutStudy = (studyName: string) => {
-  cy.visit('/organisations')
+  cy.visit('/etudes')
   cy.getByTestId('new-study', { timeout: 15000 }).should('exist').click()
   cy.url({ timeout: 15000 }).should('include', 'creer')
   cy.wait('@creationPageLoad', { timeout: 15000 })
@@ -73,7 +73,7 @@ describe('Count! create study', () => {
       const studyId = url.match(/\/etudes\/([^/?#]+)/)?.[1]
       expect(studyId, 'study id in URL').to.be.a('string')
 
-      cy.visit('/organisations')
+      cy.visit('/etudes')
       cy.contains(STUDY_NAME, { timeout: 20000 }).should('exist')
 
       cy.visit(`/etudes/${studyId}/cadrage`)

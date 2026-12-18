@@ -79,7 +79,9 @@ const StudiesContainer = async ({ user, organizationVersionId, isCR, simplified 
   const footprintStudies = advancedStudies.length > 0 ? advancedStudies : simplifiedStudies
   const showSeparateSimplifiedList = advancedStudies.length > 0 && simplifiedStudies.length > 0
 
-  const creationUrl = organizationVersionId ? `/organisations/${organizationVersionId}/etudes/creer` : '/etudes/creer'
+  const creationUrl = organizationVersionId
+    ? `/etudes/organisations/${organizationVersionId}/creer`
+    : '/etudes/creer'
 
   const canCreateStudy = await canCreateAStudy(user, simplified)
   const activeLicence =
