@@ -59,7 +59,7 @@
     "help": "Help",
     "profile": "Profile",
     "adminPanel": "Administration panel",
-    "organizations": "My Carbon Footprints",
+    "organizations": "My carbon footprints",
     "information": "My cinemas",
     "selectAccount": "Account selection"
   },
@@ -205,7 +205,7 @@
     "create": "Add a carbon footprint",
     "deleteStudy": "Delete study",
     "myCollaborations": "My collaborations",
-    "myStudies": "My Carbon Footprints",
+    "myStudies": "My carbon footprints",
     "createFirstStudy": "Create my first carbon footprint",
     "seeResults": "View results",
     "firstStudyMessage": "It's time to get started! We invite you to create your first Bilan Carbone®.",
@@ -215,7 +215,7 @@
       "dataEntry": "Data entry",
       "results": "Results",
       "menu": "Open study navigation menu",
-      "title": "My Carbon Footprints"
+      "title": "My carbon footprints"
     },
     "new": {
       "title": "Information about the new carbon footprint",
@@ -537,7 +537,7 @@
     "delete": "Delete user",
     "resend": "Resend invitation",
     "table": {
-      "title": "My team",
+      "title": "My team members",
       "newUser": "Invite a user",
       "firstName": "First name",
       "lastName": "Last name",
@@ -592,7 +592,7 @@
         "message": "Here you can find the list of people authorized to manage your different carbon footprints."
       },
       "footprints": {
-        "title": "My Carbon Footprints :",
+        "title": "My carbon footprints :",
         "message": "Create your first footprint here. You will then be able to view your footprints or create new ones at any time"
       },
       "sites": {
@@ -632,7 +632,7 @@
     }
   },
   "ressources": {
-    "title": "Resources",
+    "title": "Help",
     "description": "The COUNT impact calculator is accredited by ABC. It was built using various emission factor sources (ADEME Base Empreinte, EcoInvent, Boavizta, CNC in particular). Other emission factors were specifically developed for the tool by Resilio.<br></br>Calculation assumptions were built from:<br></br> - 15 full carbon footprints completed with the CINEO cinema group<br></br> - Multiple interviews with cinema stakeholders (suppliers, integrators, independent operators, cinema chains, etc.)<br></br> - Visits to cinemas of various types",
     "france2030": "As part of the France 2030 Plan, the “Green Alternatives 2” scheme, endowed with €25M over 3 waves and operated by Banque des Territoires (Caisse des Dépôts group) with the Ministry of Culture, the Ministry for Ecological Transition, and the General Secretariat for Investment, aims to accelerate the ecological transition of cultural businesses. Of the 51 applications received for the first wave, 13 projects were selected, including the project led by CUT!",
     "enSavoirPlusBilan": "To go beyond the simplified footprint calculation offered by Count :",
@@ -687,8 +687,11 @@
     }
   },
   "profile": {
-    "title": "My profile",
+    "title": "Profile",
     "legalNotices": "Legal notices",
+    "nameLabel": "Name: ",
+    "emailLabel": "Email: ",
+    "organizationLabel": "Organization: ",
     "firstName": "First name",
     "lastName": "Last name",
     "cancelUpdate": "Cancel",
@@ -1301,7 +1304,7 @@
     "name": "Name: ",
     "title": "Organization",
     "form": {
-      "editTitle": "Edit my cinemas",
+      "editTitle": "My cinemas",
       "edit": "Confirm changes",
       "name": "Organization name",
       "title": "New organization information"
@@ -1354,7 +1357,8 @@
   "table": {
     "page": "Page {page} of {total}",
     "goTo": "Go to page",
-    "items": "Items per page"
+    "items": "Items per page",
+    "emptyCell": "(none)"
   },
   "validation": {
     "required": "This field is required",

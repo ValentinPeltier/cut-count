@@ -26,27 +26,27 @@ describe('Locale selector', () => {
       cy.visit('/profil')
 
       cy.get('html').should('have.attr', 'lang', 'fr')
-      cy.contains('h1', 'Mon profil').should('be.visible')
+      cy.contains('h1', 'Profil').should('be.visible')
       cy.getByTestId('locale-selector').should('have.attr', 'aria-label', 'Français')
 
       cy.getByTestId('locale-selector').click()
       cy.get('[data-value="en"]').should('be.visible').click()
 
       cy.get('html').should('have.attr', 'lang', 'en')
-      cy.contains('h1', 'My profile').should('be.visible')
+      cy.contains('h1', 'Profile').should('be.visible')
       cy.getByTestId('locale-selector').should('have.attr', 'aria-label', 'English')
       cy.getByTestId('legal-notices-link').should('contain.text', 'Legal notices')
       cy.getCookie('NEXT_LOCALE').should('have.property', 'value', 'en')
 
       cy.reload()
       cy.get('html').should('have.attr', 'lang', 'en')
-      cy.contains('h1', 'My profile').should('be.visible')
+      cy.contains('h1', 'Profile').should('be.visible')
 
       cy.getByTestId('locale-selector').click()
       cy.get('[data-value="fr"]').should('be.visible').click()
 
       cy.get('html').should('have.attr', 'lang', 'fr')
-      cy.contains('h1', 'Mon profil').should('be.visible')
+      cy.contains('h1', 'Profil').should('be.visible')
       cy.getCookie('NEXT_LOCALE').should('have.property', 'value', 'fr')
     })
   })

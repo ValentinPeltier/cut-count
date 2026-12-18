@@ -6,14 +6,14 @@ describe('getMessages', () => {
   it('loads French messages by default', async () => {
     const result = await getMessages()
     expect(result.locale).toBe(Locale.FR)
-    expect(result.messages.profile.title).toBe('Mon profil')
+    expect(result.messages.profile.title).toBe('Profil')
     expect(result.messages.locale.selector).toBe('Langue du site')
   })
 
   it('loads English messages when locale is en', async () => {
     const result = await getMessages(Locale.EN)
     expect(result.locale).toBe(Locale.EN)
-    expect(result.messages.profile.title).toBe('My profile')
+    expect(result.messages.profile.title).toBe('Profile')
     expect(result.messages.locale.selector).toBe('Site language')
     expect(result.messages.login.welcome).toBe('Welcome on ')
     expect(result.messages.login.form.login).toBe('Log in')
