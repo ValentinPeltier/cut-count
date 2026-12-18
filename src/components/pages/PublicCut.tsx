@@ -1,6 +1,6 @@
 'use client'
 
-import { getLocale, switchLocale } from '@/i18n/locale'
+import { getLocale } from '@/i18n/locale'
 import PublicContainer from '@/lib/components/base/PublicContainer'
 import Image from '@/lib/components/document/Image'
 import { defaultLocale, Locale, LocaleType } from '@/lib/i18n/config'
@@ -8,6 +8,7 @@ import { customRich } from '@/lib/utils/customRich'
 import { alpha, Box, Container, Divider, styled, Typography } from '@mui/material'
 import classNames from 'classnames'
 import { useTranslations } from 'next-intl'
+import { usePathname } from 'next/navigation'
 import { ReactNode, useEffect, useState } from 'react'
 import styles from './Public.module.css'
 
@@ -31,6 +32,7 @@ interface Props {
   children: ReactNode
 }
 const PublicCutPage = ({ children }: Props) => {
+  const pathname = usePathname()
   const t = useTranslations('login')
   const tLocale = useTranslations('locale')
   const [locale, setLocale] = useState<LocaleType>(defaultLocale)
@@ -99,10 +101,12 @@ const PublicCutPage = ({ children }: Props) => {
                 className={classNames(styles.flag, 'flex', {
                   [styles.selected]: language.target === locale,
                 })}
-                onClick={async () => {
-                  await switchLocale(language.target)
-                  setLocale(language.target)
-                  window.location.reload()
+                onClick={() => {
+                  const params = new URLSearchParams({
+                    locale: language.target,
+                    redirect: pathname,
+                  })
+                  window.location.assign(`/api/locale?${params}`)
                 }}
               >
                 <Image alt={language.name} src={`/img/${language.code}.svg`} width={30} height={20} />

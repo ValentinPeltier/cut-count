@@ -5,10 +5,10 @@ import { useEffect } from 'react'
 
 const LogoutPage = () => {
   useEffect(() => {
-    signOutEnv()
+    void signOutEnv()
   }, [])
 
-  return <div />
+  return null
 }
 
 export default LogoutPage

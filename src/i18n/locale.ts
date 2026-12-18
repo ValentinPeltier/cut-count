@@ -2,7 +2,7 @@
 
 import { defaultLocale, isLocale, LocaleType } from '@/lib/i18n/config'
 import { cookies as getCookies } from 'next/headers'
-import { LOCALE_COOKIE } from './localeCookie'
+import { LOCALE_COOKIE, LOCALE_COOKIE_OPTIONS } from './localeCookie'
 
 export const getLocale = async (): Promise<LocaleType> => {
   const cookies = await getCookies()
@@ -15,5 +15,5 @@ export const switchLocale = async (value: LocaleType) => {
     return
   }
   const cookies = await getCookies()
-  cookies.set(LOCALE_COOKIE, value)
+  cookies.set(LOCALE_COOKIE, value, LOCALE_COOKIE_OPTIONS)
 }

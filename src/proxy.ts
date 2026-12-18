@@ -1,8 +1,8 @@
-import { LOCALE_COOKIE, resolveLocaleCookie } from '@/i18n/localeCookie'
+import { LOCALE_COOKIE, LOCALE_COOKIE_OPTIONS, resolveLocaleCookie } from '@/i18n/localeCookie'
 import { getToken } from 'next-auth/jwt'
 import { NextRequest, NextResponse } from 'next/server'
 
-const publicRoutes = ['/login', '/register', '/reset-password', '/activation']
+const publicRoutes = ['/login', '/register', '/reset-password', '/activation', '/logout']
 const assetsRoutes = ['/_next', '/img', '/fonts']
 
 const logos = ['https://base-empreinte.ademe.fr', 'https://www.legifrance.gouv.fr', ''].join(' ')
@@ -10,7 +10,7 @@ const logos = ['https://base-empreinte.ademe.fr', 'https://www.legifrance.gouv.f
 const ensureLocaleCookie = (req: NextRequest, response: NextResponse) => {
   const fallback = resolveLocaleCookie(req.cookies.get(LOCALE_COOKIE)?.value)
   if (fallback) {
-    response.cookies.set(LOCALE_COOKIE, fallback)
+    response.cookies.set(LOCALE_COOKIE, fallback, LOCALE_COOKIE_OPTIONS)
   }
   return response
 }
@@ -90,7 +90,8 @@ export async function proxy(req: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: '/((?!_next/static|_next/image|favicon.ico|images|logos|fonts|api/auth|api/ressources/*).*)',
+      source:
+        '/((?!_next/static|_next/image|favicon.ico|images|logos|fonts|api/auth|api/locale|api/ressources/*).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

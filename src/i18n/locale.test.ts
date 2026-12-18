@@ -38,6 +38,6 @@ describe('locale cookie helpers', () => {
   it('persists a supported locale in the cookie', async () => {
     const { switchLocale } = await import('./locale')
     await switchLocale(Locale.EN)
-    expect(mockSet).toHaveBeenCalledWith('NEXT_LOCALE', Locale.EN)
+    expect(mockSet).toHaveBeenCalledWith('NEXT_LOCALE', Locale.EN, expect.objectContaining({ path: '/' }))
   })
 })
