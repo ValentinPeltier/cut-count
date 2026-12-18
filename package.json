@@ -33,7 +33,7 @@
     "db:generate": "rm -rf src/generated/prisma && prisma generate"
   },
   "prisma": {
-    "seed": "dotenv -e .env -- env NODE_ENV=development tsx prisma/seed/index.ts"
+    "seed": "dotenv -e .env.test -e .env -- tsx prisma/seed/index.ts"
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-rc.0",

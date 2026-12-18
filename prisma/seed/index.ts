@@ -742,7 +742,9 @@ const main = async () => {
 
 program.name('seed database').description('Clear and seed the database').version('1.0.0').parse(process.argv)
 
-if (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test') {
+const nodeEnv = process.env.NODE_ENV ?? 'development'
+
+if (nodeEnv === 'development' || nodeEnv === 'test') {
   main()
     .then(async () => {
       await prisma.$disconnect()

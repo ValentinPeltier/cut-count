@@ -9,7 +9,7 @@ export default defineConfig({
   schema: path.join(__dirname, 'prisma/schema'),
   migrations: {
     path: path.join(__dirname, 'prisma/schema/migrations'),
-    seed: 'tsx prisma/seed/index.ts',
+    seed: 'dotenv -e .env.test -e .env -- tsx prisma/seed/index.ts',
   },
   datasource: {
     url: env('DATABASE_URL'),
