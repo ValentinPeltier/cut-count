@@ -1,17 +1,11 @@
-name: Build staging
+name: build
 
 on:
-  push:
-    branches:
-      - staging
-
-concurrency:
-  group: build-staging-${{ github.ref }}
-  cancel-in-progress: true
+  release:
+    types: [published]
 
 env:
   IMAGE_NAME: cut-count
-  IMAGE_TAG: staging
 
 jobs:
   build-and-push:
@@ -23,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -43,6 +39,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ steps.image.outputs.name }}:${{ env.IMAGE_TAG }}
+          tags: ${{ steps.image.outputs.name }}:${{ github.event.release.tag_name }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
