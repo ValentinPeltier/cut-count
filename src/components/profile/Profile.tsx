@@ -19,9 +19,10 @@ import styles from './Profile.module.css'
 
 interface Props {
   version: string
+  organizationName: string | null
 }
 
-const Profile = ({ version }: Props) => {
+const Profile = ({ version, organizationName }: Props) => {
   const { data: session, update: updateSession } = useSession()
 
   const t = useTranslations('profile')
@@ -105,6 +106,7 @@ const Profile = ({ version }: Props) => {
           ) : (
             <div className="align-center">
               <div className="mr1" onClick={() => setNameClick(nameClick + 1)}>
+                {t('nameLabel')}
                 {session.user.firstName} {session.user.lastName}
               </div>
               <Button data-testid="edit-profile" onClick={() => setEditing(true)}>
@@ -113,7 +115,16 @@ const Profile = ({ version }: Props) => {
             </div>
           )}
         </div>
-        <div className="mb1">{session.user.email}</div>
+        <div className="mb1">
+          {t('emailLabel')}
+          {session.user.email}
+        </div>
+        {organizationName && (
+          <div className="mb1" data-testid="profile-organization">
+            {t('organizationLabel')}
+            {organizationName}
+          </div>
+        )}
         <div className="mb1">
           <Link data-testid="legal-notices-link" href="/mentions-legales">
             {t('legalNotices')}
