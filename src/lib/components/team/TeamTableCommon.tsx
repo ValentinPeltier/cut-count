@@ -170,7 +170,7 @@ const TeamTableCommon = ({
             : undefined
         }
       >
-        <BaseTable table={table} testId="team" />
+        <BaseTable table={table} testId="team" align="left" />
       </Block>
       <Modal
         open={displayRoles}
@@ -182,7 +182,7 @@ const TeamTableCommon = ({
             actionType: 'button',
             ['data-testid']: 'organization-roles-cancel',
             onClick: () => setDisplayRoles(false),
-            children: tAction('cancel'),
+            children: tAction('close'),
           },
         ]}
       >

@@ -23,9 +23,10 @@ interface Props {
   withSelection?: boolean
   disabled?: boolean
   caUnit?: SiteCAUnit
+  tableAlign?: 'left' | 'center'
 }
 
-const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
+const Sites = ({ sites, form, withSelection, disabled = false, tableAlign = 'center' }: Props) => {
   const t = useTranslations('organization.sites')
   // `columns` must stay referentially stable: TanStack uses each `cell` function as a component type,
   // so rebuilding the columns re-mounts every cell and inputs lose focus while being typed into.
@@ -306,7 +307,16 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
     return <CenteredLoader />
   }
 
-  return <GlobalSites sites={sites} columns={columns} form={form} withSelection={withSelection} disabled={disabled} />
+  return (
+    <GlobalSites
+      sites={sites}
+      columns={columns}
+      form={form}
+      withSelection={withSelection}
+      disabled={disabled}
+      tableAlign={tableAlign}
+    />
+  )
 }
 
 export default Sites

@@ -50,6 +50,20 @@
   width: 100%;
 }
 
+.tableContainer.alignLeft {
+  .headers th {
+    text-align: left !important;
+  }
+
+  .line td {
+    text-align: left !important;
+  }
+
+  .actionsColumn {
+    text-align: left !important;
+  }
+}
+
 .tableWrapper {
   border-radius: 0.5rem;
   border-collapse: separate;

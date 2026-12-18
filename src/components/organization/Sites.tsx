@@ -22,9 +22,18 @@ interface Props<T extends SitesCommand> {
   columns: ColumnDef<StockFeatures, TypeDef>[]
   caUnit?: SiteCAUnit
   disabled?: boolean
+  tableAlign?: 'left' | 'center'
 }
 
-const Sites = <T extends SitesCommand>({ sites, form, withSelection, columns, caUnit, disabled }: Props<T>) => {
+const Sites = <T extends SitesCommand>({
+  sites,
+  form,
+  withSelection,
+  columns,
+  caUnit,
+  disabled,
+  tableAlign = 'center',
+}: Props<T>) => {
   'use memo'
   const t = useTranslations('organization.sites')
   const tCommon = useTranslations('common.action')
@@ -86,7 +95,7 @@ const Sites = <T extends SitesCommand>({ sites, form, withSelection, columns, ca
           label={allSitesSelected ? tCommon('unselectAll') : tCommon('selectAll')}
         />
       )}
-      <BaseTable table={table} className="mt1" testId="sites" />
+      <BaseTable table={table} className="mt1" testId="sites" align={tableAlign} />
       {canAddSite && (
         <div className="mt1 justify-end">
           <Button onClick={() => setValue('sites', [...sites, newSite()])} data-testid="add-site-button">

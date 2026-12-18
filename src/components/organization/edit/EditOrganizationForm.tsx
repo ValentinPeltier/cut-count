@@ -92,6 +92,7 @@ const EditOrganizationForm = ({ organizationVersion, caUnit, disabled = false }:
         sites={sites}
         form={form as unknown as UseFormReturn<SitesCommand>}
         caUnit={caUnit}
+        tableAlign="left"
       />
       {!disabled && (
         <LoadingButton type="submit" loading={form.formState.isSubmitting} data-testid="edit-organization-button">

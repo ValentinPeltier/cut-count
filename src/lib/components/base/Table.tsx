@@ -18,6 +18,7 @@ interface Props<TData extends RowData> {
   size?: 'small' | 'medium'
   firstHeader?: ReactNode
   sortable?: boolean
+  align?: 'left' | 'center'
 }
 
 export const Table = <TData extends RowData>({
@@ -31,6 +32,7 @@ export const Table = <TData extends RowData>({
   size = 'medium',
   firstHeader,
   sortable = false,
+  align = 'center',
 }: Props<TData>) => {
   const totalRows = table.getRowCount()
   const shouldShowPagination = !!paginations && totalRows > Math.min(...paginations)
@@ -39,7 +41,11 @@ export const Table = <TData extends RowData>({
     <>
       {title && <>{title}</>}
       {children}
-      <div className={classNames(styles.tableContainer, className)}>
+      <div
+        className={classNames(styles.tableContainer, className, {
+          [styles.alignLeft]: align === 'left',
+        })}
+      >
         <MuiTable
           aria-labelledby={`${testId}-table-title`}
           className={classNames(styles.tableWrapper, { [styles.small]: size === 'small' })}
