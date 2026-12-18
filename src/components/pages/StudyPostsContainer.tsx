@@ -11,6 +11,7 @@ import { UserSession } from 'next-auth'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
+import { studyBreadcrumbLinks } from '../breadcrumbs/studyBreadcrumbLinks'
 import Breadcrumbs from '../breadcrumbs/Breadcrumbs'
 import StudyPostsCard from '../study/card/StudyPostsCard'
 import useStudySite from '../study/site/useStudySite'
@@ -25,7 +26,7 @@ interface Props {
 }
 
 const StudyPostsPageContainer = ({ post, currentSubPost, study }: Props) => {
-  const tNav = useTranslations('nav')
+  const tNavigation = useTranslations('navigation')
   const tPost = useTranslations('emissionFactors.post')
   const { siteId, studySiteId, setSite } = useStudySite(study)
   const [glossary, setGlossary] = useState('')
@@ -56,16 +57,10 @@ const StudyPostsPageContainer = ({ post, currentSubPost, study }: Props) => {
     <>
       <Breadcrumbs
         current={tPost(post)}
-        links={[
-          { label: tNav('home'), link: '/' },
-          study.organizationVersion?.isCR
-            ? {
-                label: study.organizationVersion.organization.name,
-                link: `/organisations/${study.organizationVersion.id}`,
-              }
-            : undefined,
-          { label: study.name, link: `/etudes/${study.id}` },
-        ].filter((link) => link !== undefined)}
+        links={studyBreadcrumbLinks(study, {
+          home: tNavigation('home'),
+          organizations: tNavigation('organizations'),
+        })}
       />
       <Block>
         <StudyPostsCard

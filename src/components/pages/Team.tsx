@@ -2,6 +2,7 @@
 
 import { TeamMember } from '@/db/account'
 import { UserStatus } from '@/generated/prisma/enums'
+import { DASHBOARD_ROUTES } from '@/constants/dashboardRoutes'
 import { UserSession } from 'next-auth'
 import { SessionProvider } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
@@ -17,12 +18,15 @@ interface Props {
 }
 
 const TeamPage = ({ user, team, crOrga = false }: Props) => {
-  const tNav = useTranslations('nav')
+  const tNavigation = useTranslations('navigation')
 
   return (
     <SessionProvider>
       <div data-testid="team-page">
-        <Breadcrumbs current={tNav('team')} links={[{ label: tNav('home'), link: '/' }]} />
+        <Breadcrumbs
+          current={tNavigation('team')}
+          links={[{ label: tNavigation('home'), link: DASHBOARD_ROUTES.home }]}
+        />
         <InvitationsToValidate
           usersToValidate={team.filter((member) => member.status === UserStatus.PENDING_REQUEST)}
           user={user}

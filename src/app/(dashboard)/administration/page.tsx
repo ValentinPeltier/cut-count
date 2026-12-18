@@ -10,10 +10,10 @@ const Administration = ({ user }: UserSessionProps) => {
     redirect('/')
   }
 
-  const t = useTranslations('adminPanel')
+  const t = useTranslations('navigation')
 
   return (
-    <Block title={t('title')} as="h1" data-testid="admin-panel-page">
+    <Block title={t('adminPanel')} as="h1" data-testid="admin-panel-page">
       <AdminStudiesExportButton />
     </Block>
   )

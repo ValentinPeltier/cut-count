@@ -5,6 +5,8 @@ import NotFound from '@/lib/components/pages/NotFound'
 import { getAccountRoleOnStudy } from '@/utils/study'
 import { UserSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
+import { DASHBOARD_ROUTES } from '@/constants/dashboardRoutes'
+import { studyBreadcrumbLinks } from '../breadcrumbs/studyBreadcrumbLinks'
 import Breadcrumbs from '../breadcrumbs/Breadcrumbs'
 import NewStudyRightForm from '../study/rights/NewStudyRightForm'
 
@@ -14,6 +16,7 @@ interface Props {
 }
 const NewStudyRightPage = async ({ study, user }: Props) => {
   const tNav = await getTranslations('nav')
+  const tNavigation = await getTranslations('navigation')
   const t = await getTranslations('study.rights.new')
 
   const accounts = study.organizationVersion
@@ -31,17 +34,11 @@ const NewStudyRightPage = async ({ study, user }: Props) => {
     <>
       <Breadcrumbs
         current={tNav('newStudyRight')}
-        links={[
-          { label: tNav('home'), link: '/' },
-          study.organizationVersion?.isCR
-            ? {
-                label: study.organizationVersion.organization.name,
-                link: `/organisations/${study.organizationVersion.id}`,
-              }
-            : undefined,
-          { label: study.name, link: `/etudes/${study.id}` },
-          { label: tNav('studyRights'), link: `/etudes/${study.id}/cadrage` },
-        ].filter((link) => link !== undefined)}
+        links={studyBreadcrumbLinks(
+          study,
+          { home: tNavigation('home'), organizations: tNavigation('organizations') },
+          [{ label: tNav('studyRights'), link: `${DASHBOARD_ROUTES.etude(study.id)}/cadrage` }],
+        )}
       />
       <Block title={t('title', { name: study.name })} as="h1">
         <NewStudyRightForm

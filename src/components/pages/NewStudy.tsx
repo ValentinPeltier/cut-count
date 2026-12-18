@@ -13,6 +13,7 @@ import { UserSession } from 'next-auth'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { DASHBOARD_ROUTES } from '@/constants/dashboardRoutes'
 import Breadcrumbs from '../breadcrumbs/Breadcrumbs'
 
 interface Props {
@@ -33,6 +34,7 @@ const NewStudyPage = ({
 }: Props) => {
   const [organizationVersion, setOrganizationVersion] = useState<OrganizationWithSites>()
   const [personalStudyReady, setPersonalStudyReady] = useState(false)
+  const tNavigation = useTranslations('navigation')
   const tNav = useTranslations('nav')
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const tStudy = useTranslations('study')
@@ -82,14 +84,12 @@ const NewStudyPage = ({
       <Breadcrumbs
         current={tNav('newStudy')}
         links={[
-          { label: tNav('home'), link: '/' },
-          defaultOrganizationVersion
-            ? {
-                label: defaultOrganizationVersion.organization.name,
-                link: `/organisations/${defaultOrganizationVersion.id}`,
-              }
-            : undefined,
-        ].filter((link) => link !== undefined)}
+          { label: tNavigation('home'), link: DASHBOARD_ROUTES.home },
+          {
+            label: tNavigation('organizations'),
+            link: DASHBOARD_ROUTES.etudes,
+          },
+        ]}
       />
       {isPersonalStudy ? (
         personalStudyReady ? (

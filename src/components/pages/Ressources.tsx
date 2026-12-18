@@ -11,11 +11,12 @@ import styles from './Ressources.module.css'
 
 const RessourcesPage = async () => {
   const t = await getTranslations('ressources')
+  const tNavigation = await getTranslations('navigation')
 
   const ressources = await getRessources(t)
 
   return (
-    <Block title={t('title')} as="h1">
+    <Block title={tNavigation('help')} as="h1">
       <Alert severity="info" className="mb2" data-testid="ressources-cut-description">
         {customRich(t, 'description')}
       </Alert>

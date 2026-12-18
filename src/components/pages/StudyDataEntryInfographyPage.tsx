@@ -5,6 +5,7 @@ import { StudyRole } from '@/generated/prisma/enums'
 import Block from '@/lib/components/base/Block'
 import { UserSession } from 'next-auth'
 import { useTranslations } from 'next-intl'
+import { studyBreadcrumbLinks } from '../breadcrumbs/studyBreadcrumbLinks'
 import Breadcrumbs from '../breadcrumbs/Breadcrumbs'
 import StudyManagementActions from '../study/StudyManagementActions'
 import AllPostsInfographyContainer from '../study/infography/AllPostsInfographyContainer'
@@ -20,7 +21,7 @@ interface Props {
 }
 
 const StudyDataEntryInfographyPage = ({ study, userRole, canDeleteStudy, organizationVersionId }: Props) => {
-  const tNav = useTranslations('nav')
+  const tNavigation = useTranslations('navigation')
   const tStudyNav = useTranslations('study.navigation')
   const { siteId, studySiteId, setSite } = useStudySite(study)
 
@@ -28,17 +29,10 @@ const StudyDataEntryInfographyPage = ({ study, userRole, canDeleteStudy, organiz
     <>
       <Breadcrumbs
         current={tStudyNav('dataEntry')}
-        links={[
-          { label: tNav('home'), link: '/' },
-          study.organizationVersion?.isCR
-            ? {
-                label: study.organizationVersion.organization.name,
-                link: `/organisations/${study.organizationVersion.id}`,
-              }
-            : undefined,
-
-          { label: study.name, link: `/etudes/${study.id}` },
-        ].filter((link) => link !== undefined)}
+        links={studyBreadcrumbLinks(study, {
+          home: tNavigation('home'),
+          organizations: tNavigation('organizations'),
+        })}
       />
       <StudyManagementActions
         study={study}

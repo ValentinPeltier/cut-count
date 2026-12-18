@@ -4,6 +4,7 @@ import NotFound from '@/lib/components/pages/NotFound'
 import { getAccountRoleOnStudy } from '@/utils/study'
 import { UserSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
+import { studyBreadcrumbLinks } from '../breadcrumbs/studyBreadcrumbLinks'
 import Breadcrumbs from '../breadcrumbs/Breadcrumbs'
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 
 const StudyRightsPage = async ({ study, user }: Props) => {
   const tNav = await getTranslations('nav')
+  const tNavigation = await getTranslations('navigation')
   const userRoleOnStudy = getAccountRoleOnStudy(user, study)
 
   if (!userRoleOnStudy) {
@@ -23,16 +25,10 @@ const StudyRightsPage = async ({ study, user }: Props) => {
     <>
       <Breadcrumbs
         current={tNav('studyRights')}
-        links={[
-          { label: tNav('home'), link: '/' },
-          study.organizationVersion?.isCR
-            ? {
-                label: study.organizationVersion.organization.name,
-                link: `/organisations/${study.organizationVersion.id}`,
-              }
-            : undefined,
-          { label: study.name, link: `/etudes/${study.id}` },
-        ].filter((link) => link !== undefined)}
+        links={studyBreadcrumbLinks(study, {
+          home: tNavigation('home'),
+          organizations: tNavigation('organizations'),
+        })}
       />
       <StudyRightsCut study={study} />
     </>

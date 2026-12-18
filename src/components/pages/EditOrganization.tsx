@@ -1,6 +1,7 @@
 import { OrganizationVersionWithOrganization } from '@/db/organization'
 import { getUserApplicationSettings } from '@/db/user'
 import Block from '@/lib/components/base/Block'
+import { DASHBOARD_ROUTES } from '@/constants/dashboardRoutes'
 import { defaultCAUnit } from '@/utils/number'
 import { UserSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
@@ -14,21 +15,20 @@ interface Props {
 }
 
 const EditOrganizationPage = async ({ organizationVersion, user, disabled = false }: Props) => {
-  const tNav = await getTranslations('nav')
-  const t = await getTranslations('organization.form')
+  const tNavigation = await getTranslations('navigation')
 
   const caUnit = (await getUserApplicationSettings(user.accountId))?.caUnit || defaultCAUnit
 
   return (
     <>
       <Breadcrumbs
-        current={tNav('edit')}
+        current={tNavigation('information')}
         links={[
-          { label: tNav('home'), link: '/' },
-          { label: organizationVersion.organization.name, link: `/organisations/${organizationVersion.id}` },
+          { label: tNavigation('home'), link: DASHBOARD_ROUTES.home },
+          { label: tNavigation('organizations'), link: DASHBOARD_ROUTES.etudes },
         ]}
       />
-      <Block as="h1" title={t('editTitle')}>
+      <Block as="h1" title={tNavigation('information')}>
         <EditOrganizationForm organizationVersion={organizationVersion} caUnit={caUnit} disabled={disabled} />
       </Block>
     </>

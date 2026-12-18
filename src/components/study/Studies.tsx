@@ -34,6 +34,7 @@ const Studies = async ({
   showBetaBanner,
 }: Props) => {
   const t = await getTranslations('study')
+  const tNavigation = await getTranslations('navigation')
 
   let title = ''
   if (collaborations) {
@@ -41,7 +42,7 @@ const Studies = async ({
   } else if (simplified) {
     title = t('mySimplifiedStudies')
   } else {
-    title = t('myStudies')
+    title = tNavigation('organizations')
   }
 
   return (
