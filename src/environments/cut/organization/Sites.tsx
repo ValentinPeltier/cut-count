@@ -190,7 +190,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
               )}
             </>
           ) : (
-            getValue<string>()
+            row.original.cncCode || ''
           ),
       },
       {
@@ -264,7 +264,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
       },
     ] as ColumnDef<StockFeatures, SitesCommand['sites'][0]>[]
 
-    if (form && !withSelection) {
+    if (form && !withSelection && !disabled) {
       // eslint-disable-next-line react-hooks/refs
       columns.push({
         id: 'actions',
@@ -293,7 +293,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
     return <CenteredLoader />
   }
 
-  return <GlobalSites sites={sites} columns={columns} form={form} withSelection={withSelection} />
+  return <GlobalSites sites={sites} columns={columns} form={form} withSelection={withSelection} disabled={disabled} />
 }
 
 export default Sites

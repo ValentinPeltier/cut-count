@@ -2,7 +2,7 @@ import withAuth, { UserSessionProps } from '@/components/hoc/withAuth'
 import EditOrganizationPage from '@/components/pages/EditOrganization'
 import { getOrganizationVersionWithSitesById, OrganizationVersionWithOrganization } from '@/db/organization'
 import NotFound from '@/lib/components/pages/NotFound'
-import { canEditOrganizationVersion } from '@/utils/organization'
+import { canEditOrganizationVersion, isInOrgaOrParent } from '@/utils/organization'
 import { UUID } from 'crypto'
 
 interface Props {
@@ -18,10 +18,11 @@ const OrganizationView = async (props: Props & UserSessionProps) => {
   }
 
   const organizationVersion = (await getOrganizationVersionWithSitesById(id)) as OrganizationVersionWithOrganization
-  const canEditOrganization = canEditOrganizationVersion(props.user, organizationVersion)
-  if (!organizationVersion || !canEditOrganization) {
+  if (!organizationVersion || !isInOrgaOrParent(props.user.organizationVersionId, organizationVersion)) {
     return <NotFound />
   }
+
+  const canEditOrganization = canEditOrganizationVersion(props.user, organizationVersion)
 
   return (
     <EditOrganizationPage organizationVersion={organizationVersion} user={props.user} disabled={!canEditOrganization} />

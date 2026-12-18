@@ -1,5 +1,4 @@
 import NavbarLink from '@/lib/ui/navbar/NavbarLink'
-import { isAdmin } from '@/utils/user'
 import { UserSession } from 'next-auth'
 import { useTranslations } from 'next-intl'
 
@@ -16,9 +15,7 @@ const TopLeftNavBar = ({ user }: Props) => {
 
   return (
     <>
-      {isAdmin(user.role) && (
-        <NavbarLink href={`/organisations/${user.organizationVersionId}/modifier`}>{t('information')}</NavbarLink>
-      )}
+      <NavbarLink href={`/organisations/${user.organizationVersionId}/modifier`}>{t('information')}</NavbarLink>
       <NavbarLink href="/equipe">{t('team')}</NavbarLink>
       <NavbarLink href="/organisations">{t('organizations')}</NavbarLink>
     </>
