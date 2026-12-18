@@ -10036,7 +10036,7 @@ util@^0.10.3:
   dependencies:
     inherits "2.0.3"
 
-uuid@^11.1.1, uuid@^14.0.1, uuid@^14.0.3:
+uuid@^11.1.1, uuid@^14.0.2, uuid@^14.0.3:
   version "14.0.3"
   resolved "https://registry.yarnpkg.com/uuid/-/uuid-14.0.3.tgz#48c9b0dcf5a42d983c23162399eeb9af8b2cc617"
   integrity sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==
@@ -10275,7 +10275,7 @@ write-file-atomic@^5.0.1:
     imurmurhash "^0.1.4"
     signal-exit "^4.0.1"
 
-ws@^7.2.0, ws@^8.18.0, ws@^8.21.3, ws@^8.22.0, ws@^8.23.3:
+ws@^7.2.0, ws@^8.18.0, ws@^8.21.3, ws@^8.23.3:
   version "8.23.3"
   resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.3.tgz#de8dc65285510808b1bd50e0378763d41ebfc74a"
   integrity sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==
