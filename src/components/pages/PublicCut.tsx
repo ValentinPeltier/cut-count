@@ -1,15 +1,13 @@
 'use client'
 
-import { getLocale } from '@/i18n/locale'
+import LocaleSelector from '@/components/locale/LocaleSelector'
 import PublicContainer from '@/lib/components/base/PublicContainer'
 import Image from '@/lib/components/document/Image'
-import { defaultLocale, Locale, LocaleType } from '@/lib/i18n/config'
 import { customRich } from '@/lib/utils/customRich'
 import { alpha, Box, Container, Divider, styled, Typography } from '@mui/material'
 import classNames from 'classnames'
 import { useTranslations } from 'next-intl'
-import { usePathname } from 'next/navigation'
-import { ReactNode, useEffect, useState } from 'react'
+import { ReactNode } from 'react'
 import styles from './Public.module.css'
 
 const StyledPublicCutPage = styled(Box)(({ theme }) => ({
@@ -32,19 +30,7 @@ interface Props {
   children: ReactNode
 }
 const PublicCutPage = ({ children }: Props) => {
-  const pathname = usePathname()
   const t = useTranslations('login')
-  const tLocale = useTranslations('locale')
-  const [locale, setLocale] = useState<LocaleType>(defaultLocale)
-
-  useEffect(() => {
-    getLocale().then(setLocale)
-  }, [])
-
-  const languages = [
-    { name: tLocale('fr'), code: 'FR', target: Locale.FR },
-    { name: tLocale('en'), code: 'EN', target: Locale.EN },
-  ]
 
   return (
     <PublicContainer>
@@ -91,28 +77,8 @@ const PublicCutPage = ({ children }: Props) => {
         </Box>
       </StyledPublicCutPage>
       <StyledLoginForm className={classNames('grow flex-col')}>
-        <div className={classNames(styles.header, 'justify-between')}>
-          <div className={classNames(styles.locales, 'flex')}>
-            {languages.map((language) => (
-              <button
-                key={language.target}
-                title={language.name}
-                aria-label={language.name}
-                className={classNames(styles.flag, 'flex', {
-                  [styles.selected]: language.target === locale,
-                })}
-                onClick={() => {
-                  const params = new URLSearchParams({
-                    locale: language.target,
-                    redirect: pathname,
-                  })
-                  window.location.assign(`/api/locale?${params}`)
-                }}
-              >
-                <Image alt={language.name} src={`/img/${language.code}.svg`} width={30} height={20} />
-              </button>
-            ))}
-          </div>
+        <div className={classNames(styles.header, 'justify-end')}>
+          <LocaleSelector />
         </div>
         {children}
       </StyledLoginForm>

@@ -1,6 +1,7 @@
 'use client'
 
 import { Logo } from '@/components/base/Logo'
+import LocaleSelector from '@/components/locale/LocaleSelector'
 import CutTopLeftNavBar from '@/environments/cut/navbar/TopLeftNavBar'
 import { signOutEnv } from '@/lib/services/auth/auth.utils'
 import AppBar from '@/lib/ui/navbar/AppBar'
@@ -36,6 +37,7 @@ const Navbar = ({ user }: Props) => {
           <div className="flex gapped1">
             <Box>
               <div className="h100 align-center">
+                <LocaleSelector inheritNavbarColors />
                 {isSuperAdmin(user.role) && (
                   <NavbarButton href="/administration" aria-label={t('adminPanel')} data-testid="admin-panel-link">
                     <AdminPanelSettingsIcon />

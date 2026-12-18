@@ -25,15 +25,15 @@ describe('LocaleSelector', () => {
     getLocale.mockResolvedValue(Locale.FR)
   })
 
-  it('lists French and English and switches locale', async () => {
+  it('shows the current flag and switches to the other locale from the menu', async () => {
     render(<LocaleSelector />)
 
     await waitFor(() => {
-      expect(screen.getByTestId('locale-selector')).toHaveTextContent('fr')
+      expect(screen.getByTestId('locale-selector')).toHaveAttribute('aria-label', 'fr')
     })
 
-    fireEvent.mouseDown(screen.getByRole('combobox'))
-    fireEvent.click(screen.getByRole('option', { name: 'en' }))
+    fireEvent.click(screen.getByTestId('locale-selector'))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'en' }))
 
     await waitFor(() => {
       expect(switchLocale).toHaveBeenCalledWith(Locale.EN)

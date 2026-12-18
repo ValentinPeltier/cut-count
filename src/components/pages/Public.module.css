@@ -12,9 +12,6 @@
       width: 100%;
     }
 
-    .locales {
-      justify-content: flex-end;
-    }
   }
 }
 
@@ -28,23 +25,6 @@
   border: var(--border-dark);
   border-radius: 1rem 0 0 1rem;
   color: white;
-}
-
-.locales {
-  gap: 0.25rem;
-}
-
-.flag {
-  height: fit-content;
-  border-radius: 0.25rem;
-  padding: 0.125rem;
-  margin: 0.125rem;
-  border: 0;
-}
-
-.selected {
-  margin: 0;
-  border: 0.125rem solid var(--primary-800);
 }
 
 .richLinks a {

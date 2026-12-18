@@ -15,7 +15,6 @@ import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import LocaleSelector from './LocaleSelector'
 import styles from './Profile.module.css'
 
 interface Props {
@@ -115,7 +114,6 @@ const Profile = ({ version }: Props) => {
           )}
         </div>
         <div className="mb1">{session.user.email}</div>
-        <LocaleSelector />
         <div className="mb1">
           <Link data-testid="legal-notices-link" href="/mentions-legales">
             {t('legalNotices')}
