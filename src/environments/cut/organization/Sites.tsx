@@ -6,6 +6,7 @@ import GlobalSites from '@/components/organization/Sites'
 import type { Cnc } from '@/generated/prisma/client'
 import { SiteCAUnit } from '@/generated/prisma/enums'
 import { TableActionButton } from '@/lib/components/base/TableActionButton'
+import { TableEmptyCell } from '@/lib/components/base/TableEmptyCell'
 import { FormTextField } from '@/lib/components/form/TextField'
 import { useServerFunction } from '@/lib/components/hooks/useServerFunction'
 import { getAllCNCs } from '@/services/serverFunctions/cnc'
@@ -126,7 +127,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
                     name={`sites.${row.index}.selected`}
                     data-testid="organization-sites-checkbox"
                   />
-                  {row.original.cncCode || getValue<string>() || ''}
+                  <TableEmptyCell value={row.original.cncCode || getValue<string>()} />
                 </div>
               ) : (
                 <Controller
@@ -190,7 +191,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
               )}
             </>
           ) : (
-            row.original.cncCode || ''
+            <TableEmptyCell value={row.original.cncCode} />
           ),
       },
       {
@@ -201,7 +202,11 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
         cell: ({ row, getValue }) => {
           if (!disabled && form) {
             if (withSelection) {
-              return row.original.cncId ? <div className="align-center">{getValue<string>()}</div> : getValue<string>()
+              return (
+                <div className="align-center">
+                  <TableEmptyCell value={getValue()} />
+                </div>
+              )
             }
             return (
               <FormTextField
@@ -213,7 +218,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
               />
             )
           }
-          return getValue<string>()
+          return <TableEmptyCell value={getValue()} />
         },
       },
       {
@@ -224,7 +229,11 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
         cell: ({ row, getValue }) => {
           if (!disabled && form) {
             if (withSelection) {
-              return row.original.cncId ? <div className="align-center">{getValue<string>()}</div> : getValue<string>()
+              return (
+                <div className="align-center">
+                  <TableEmptyCell value={getValue()} />
+                </div>
+              )
             }
             return (
               <FormTextField
@@ -236,7 +245,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
               />
             )
           }
-          return getValue<string>()
+          return <TableEmptyCell value={getValue()} />
         },
       },
       {
@@ -247,7 +256,11 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
         cell: ({ row, getValue }) => {
           if (!disabled && form) {
             if (withSelection) {
-              return row.original.cncId ? <div className="align-center">{getValue<string>()}</div> : getValue<string>()
+              return (
+                <div className="align-center">
+                  <TableEmptyCell value={getValue()} />
+                </div>
+              )
             }
             return (
               <FormTextField
@@ -259,7 +272,7 @@ const Sites = ({ sites, form, withSelection, disabled = false }: Props) => {
               />
             )
           }
-          return getValue<string>()
+          return <TableEmptyCell value={getValue()} />
         },
       },
     ] as ColumnDef<StockFeatures, SitesCommand['sites'][0]>[]

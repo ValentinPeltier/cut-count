@@ -3,7 +3,7 @@
 /* eslint-disable react-compiler/react-compiler */
 
 import { Level } from '@/generated/prisma/enums'
-import { Table as BaseTable, HelpIcon } from '@/lib/components'
+import { Table as BaseTable, HelpIcon, TableEmptyCell } from '@/lib/components'
 import Block from '@/lib/components/base/Block'
 import { TableActionButton } from '@/lib/components/base/TableActionButton'
 import Modal from '@/lib/components/modals/Modal'
@@ -66,6 +66,7 @@ const TeamTableCommon = ({
   deletingMember,
 }: Props) => {
   const t = useTranslations('team.table')
+  const tNavigation = useTranslations('navigation')
   const tAction = useTranslations('common.action')
   const tRole = useTranslations('role')
   const [displayRoles, setDisplayRoles] = useState(false)
@@ -75,13 +76,30 @@ const TeamTableCommon = ({
       {
         header: t('firstName'),
         accessorKey: 'user.firstName',
+        cell: ({ getValue }) => <TableEmptyCell value={getValue()} />,
       },
-      { header: t('lastName'), accessorKey: 'user.lastName' },
-      { header: t('email'), accessorKey: 'user.email' },
+      {
+        header: t('lastName'),
+        accessorKey: 'user.lastName',
+        cell: ({ getValue }) => <TableEmptyCell value={getValue()} />,
+      },
+      {
+        header: t('email'),
+        accessorKey: 'user.email',
+        cell: ({ getValue }) => <TableEmptyCell value={getValue()} />,
+      },
     ]
 
     col.push({
-      header: t('role'),
+      header: () => (
+        <span className={styles.roleHeader}>
+          {t('role')}
+          <HelpIcon
+            onClick={() => setDisplayRoles((open) => !open)}
+            label={tRole('guide')}
+          />
+        </span>
+      ),
       accessorKey: 'role',
       cell: ({ getValue, row }) => {
         const role = getValue() as RoleBcOrMip
@@ -137,10 +155,7 @@ const TeamTableCommon = ({
   return (
     <>
       <Block
-        title={t('title')}
-        icon={<HelpIcon onClick={() => setDisplayRoles(!displayRoles)} label={tRole('guide')} />}
-        iconPosition="after"
-        expIcon
+        title={tNavigation('team')}
         id="team-table-title"
         actions={
           canUpdateTeam
