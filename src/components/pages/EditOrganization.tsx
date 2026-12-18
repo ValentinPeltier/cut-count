@@ -23,10 +23,7 @@ const EditOrganizationPage = async ({ organizationVersion, user, disabled = fals
     <>
       <Breadcrumbs
         current={tNavigation('information')}
-        links={[
-          { label: tNavigation('home'), link: DASHBOARD_ROUTES.home },
-          { label: tNavigation('organizations'), link: DASHBOARD_ROUTES.etudes },
-        ]}
+        links={[{ label: tNavigation('home'), link: DASHBOARD_ROUTES.home }]}
       />
       <Block as="h1" title={tNavigation('information')}>
         <EditOrganizationForm organizationVersion={organizationVersion} caUnit={caUnit} disabled={disabled} />
