@@ -1,6 +1,6 @@
-import { isLocale } from '@/lib/i18n/config'
 import { LOCALE_COOKIE, LOCALE_COOKIE_OPTIONS } from '@/i18n/localeCookie'
 import { safeLocaleRedirectPath } from '@/i18n/localeRedirect'
+import { isLocale } from '@/lib/i18n/config'
 import { NextRequest, NextResponse } from 'next/server'
 
 export function GET(request: NextRequest) {
